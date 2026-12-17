@@ -1,0 +1,759 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red-color: #F24150;
+  --green-color: #3FBF52;
+  --bg-color: #474747;
+  --report-color: #0C66F7;
+  --transaction-color: #1f1f1f;
+  --text-muted: #707070;
+}
+
+body {
+  background: #000;
+  font-family: "Poppins", sans-serif;
+  padding: 15px;
+  min-height: 100vh;
+}
+
+.main {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+}
+
+.setting-link {
+  background: var(--bg-color);
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+.setting-link i {
+  color: white;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.btns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.all-btns {
+  font-family: inherit;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 10px;
+  width: 100%;
+  height: 50px;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.all-btns i {
+  margin-right: 7px;
+}
+
+.income-btn {
+  background-color: var(--green-color);
+}
+
+.expense-btn {
+  background-color: var(--red-color);
+}
+
+.search-btn {
+  background-color: var(--bg-color);
+}
+
+.report-btn {
+  color: white;
+  background-color: #364969;
+}
+
+.h2-title {
+  color: white;
+  text-align: center;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+/* Transactions container */
+
+.transactions {
+  background-color: var(--transaction-color);
+  border-radius: 20px;
+  padding: 15px;
+}
+
+.transaction-date-title{
+    background-color: var(--report-color);
+    color: white;
+    text-align: center;
+    border-radius: 20px;
+    padding: 5px 0;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    position: sticky;
+    top: 5px;
+    z-index: 100;
+}
+
+/* Transaction list */
+
+#transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+#transaction-modal{
+    z-index: 1100;
+}
+/* Individual transaction card */
+
+.transaction-item {
+  background-color: #2b2b2b;
+  border-radius: 20px;
+  padding: 15px 10px 12px 15px;
+  width: 100%;
+}
+
+/* Top row: Description and Amount */
+
+.transactions-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.transactions-description {
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.transactions-amount {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Bottom row: Type, Date and Actions */
+
+.transaction-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.transactions-type {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.transaction-type,
+.transactions-date {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Edit and Delete buttons */
+
+.edit-delete-btns {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.edit-btn,
+.delete-btn {
+  background: transparent;
+  border: none;
+  width: 26px;
+  height: 28px;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.edit-btn i {
+  color: white;
+}
+
+.delete-btn i {
+  color: var(--red-color);
+}
+
+/* Income and Expense colors */
+
+.income-type {
+  color: var(--green-color);
+}
+
+.expense-type {
+  color: var(--red-color);
+}
+
+/* Separator */
+
+hr {
+  border: 0;
+  border-top: 2px solid #333;
+  width: 100%;
+  margin: 10px auto;
+}
+
+.total-results{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.totals-description p{
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.today-total-income,
+.today-total-expense,
+.today-total-remain{
+    font-size: 14px;
+}
+
+.today-total-remain{
+    color: var(--report-color); 
+}
+/* Popup */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 1000;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal {
+  background: #1f1f1f;
+  width: 100%;
+  max-width: 400px;
+  padding: 22px;
+  border-radius: 15px;
+  color: white;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.close-modal {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  color: #bbb;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--report-color);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #474747;
+}
+
+.save-btn {
+  background: var(--green-color);
+}
+
+/* Make sure your existing .hidden class still works */
+.hidden {
+  display: none !important;
+}
+
+/* Full-screen backdrop */
+.search-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  z-index: 1000;
+}
+
+/* Modal card container */
+.search-modal-content {
+  background-color: #1e1e24;
+  color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Header row */
+.search-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-modal-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.close-search-btn {
+  background: transparent;
+  border: none;
+  color: #a0a0ab;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.close-search-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Search input bar */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0 0.75rem;
+  transition: border-color 0.2s;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: #4f8cff;
+}
+
+.search-icon {
+  color: #888894;
+  font-size: 0.95rem;
+  margin-right: 0.6rem;
+}
+
+#search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.95rem;
+  padding: 0.75rem 0;
+  outline: none;
+}
+
+#search-input::placeholder {
+  color: #6c6c78;
+}
+
+.clear-search-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #d0d0d8;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clear-search-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Type filter pills */
+.search-filter-pills {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  background-color: #2a2a32;
+  color: #b0b0bc;
+  border: 1px solid transparent;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-pill:hover {
+  background-color: #353540;
+  color: #ffffff;
+}
+
+.filter-pill.active {
+  background-color: #4f8cff;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Scrollable results container (reuses your existing .transaction-item styles) */
+.search-results-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-right: 0.25rem;
+}
+
+.search-empty-state {
+  text-align: center;
+  color: #7c7c88;
+  padding: 2rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* Full-screen backdrop */
+.reports-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  z-index: 1000;
+}
+
+/* Modal container */
+.reports-modal-content {
+  background-color: #1e1e24;
+  color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Header */
+.reports-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reports-modal-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.close-reports-btn {
+  background: transparent;
+  border: none;
+  color: #a0a0ab;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.close-reports-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Monthly / Yearly Tabs */
+.report-mode-tabs {
+  display: flex;
+  background-color: #141418;
+  padding: 0.25rem;
+  border-radius: 10px;
+  gap: 0.25rem;
+}
+
+.report-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #a0a0ab;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.report-tab:hover {
+  color: #ffffff;
+}
+
+.report-tab.active {
+  background-color: #4f8cff;
+  color: #ffffff;
+}
+
+/* Month & Year Dropdowns */
+.report-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.report-select {
+  flex: 1;
+  background-color: #141418;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.report-select:focus {
+  border-color: #4f8cff;
+}
+
+/* 3-Column Summary Cards */
+.report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.report-stat-card {
+  background-color: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.report-stat-label {
+  font-size: 0.75rem;
+  color: #9898a6;
+}
+
+.report-stat-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Breakdown Section */
+.report-breakdown-header h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #b0b0bc;
+  font-weight: 500;
+}
+
+.report-breakdown-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-right: 0.25rem;
+}
+
+/* Row card for Yearly 12-month breakdown */
+.month-report-row {
+  background-color: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-report-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.month-report-numbers {
+  display: flex;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+}
+
+.report-empty-state {
+  text-align: center;
+  color: #7c7c88;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 380px) {
+  .all-btns {
+    font-size: 14px;
+  }
+  
+  .transactions-description,
+  .transactions-amount {
+      font-size: 15px;
+  }
+  
+  .transactions-type{
+      font-size: 11px;
+  }
+  
+  .edit-delete-btns{
+      gap: 12px;
+  }
+
+  .totals-description p,
+  .today-total-income,
+  .today-total-expense,
+  .today-total-remain {
+    font-size: 11px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

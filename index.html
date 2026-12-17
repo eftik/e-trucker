@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Financial Manager</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <div class="main">
+
+    <header>
+      <p>Balance</p>
+      <button class="setting-link" type="button" aria-label="Settings">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </header>
+
+    <h1 id="balance">0 AFG</h1>
+
+    <div class="btns">
+      <button class="income-btn all-btns" id="income-btn" type="button">
+        <i class="fa-solid fa-plus"></i> Income
+      </button>
+
+      <button class="expense-btn all-btns" id="expense-btn" type="button">
+        <i class="fa-solid fa-minus"></i> Expense
+      </button>
+
+      <button class="report-btn all-btns" type="button">
+        <i class="fa-solid fa-chart-column"></i> Reports
+      </button>
+
+      <button class="search-btn all-btns" type="button">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </div>
+
+    <h2 class="h2-title">Latest Transactions</h2>
+    
+    <div class="transactions">
+        
+
+        <div id="transaction-list">
+
+        <!-- Single Transaction -->
+            <div class="transaction-item">
+                <div class="transaction-data-title">Nov 10 2026</div>
+
+                <div class="transactions-details">
+
+                  <div class="transactions-description">Car</div>
+
+                  <div class="transactions-amount">200</div>
+
+                </div>
+
+                <div class="transaction-actions">
+
+                  <div class="transactions-type">
+                    <span class="transaction-type">Incomee</span>
+                    <span>·</span>
+                    <time datetime="2026-12-06" class="transactions-date">Nov 10 2026</time>
+                  </div>
+
+                  <div class="edit-delete-btns">
+
+                    <button class="edit-btn" aria-label="Edit transaction"><i class="fa-solid fa-pen"></i></button>
+
+                    <button class="delete-btn" aria-label="Delete transaction"><i class="fa-regular fa-trash-can"></i></button>
+
+                  </div>
+
+                </div>
+
+            </div>
+
+       </div>
+
+        <hr>
+
+        <div class="total-results">
+
+    <div class="totals-description">
+      <p>Today Total Income</p>
+      <p>Today Total Expense</p>
+      <p>Today Remains</p>
+    </div>
+
+    <div class="total-amounts">
+      <p class="today-total-income income-type">0 AFN</p>
+      <p class="today-total-expense expense-type">0 AFN</p>
+      <p class="today-total-remain">0 AFN</p>
+    </div>
+
+  </div>
+
+    </div>
+
+    
+  </div>
+
+  <!-- Add transaction popup -->
+  <div class="modal-overlay hidden" id="transaction-modal">
+
+    <div class="modal">
+
+      <div class="modal-header">
+        <h2 id="modal-title">Add Transaction</h2>
+
+        <button class="close-modal" id="close-modal" type="button"
+          aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="transaction-form">
+
+        <div class="form-group">
+          <label for="amount">Amount</label>
+          <input
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="0.01"
+            step="any"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input
+            type="text"
+            id="description"
+            placeholder="What was this transaction for?"
+            required
+          />
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="cancel-btn" id="cancel-btn">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-btn">
+            Save Transaction
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+  
+  <!-- Search popul -->
+  
+  <div id="search-modal" class="search-modal hidden">
+  <div class="search-modal-content">
+    <div class="search-modal-header">
+      <h3>Search Transactions</h3>
+      <button id="close-search-modal" class="close-search-btn" aria-label="Close search">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="search-input-wrapper">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Search by description, type, or date (e.g. Qaws)..." 
+        autocomplete="off"
+      />
+      <button id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">
+        Clear
+      </button>
+    </div>
+
+    <div class="search-filter-pills">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="income">Income</button>
+      <button class="filter-pill" data-filter="expense">Expense</button>
+    </div>
+
+    <div id="search-results-list" class="search-results-list"></div>
+  </div>
+</div>
+
+
+<div id="reports-modal" class="reports-modal hidden">
+  <div class="reports-modal-content">
+    <div class="reports-modal-header">
+      <h3>Financial Reports (Hijri Shamsi)</h3>
+      <button id="close-reports-modal" class="close-reports-btn" aria-label="Close reports">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Period Mode Switcher: Monthly vs Yearly -->
+    <div class="report-mode-tabs">
+      <button class="report-tab active" data-report-mode="monthly">Monthly</button>
+      <button class="report-tab" data-report-mode="yearly">Yearly</button>
+    </div>
+
+    <!-- Afghan Hijri Shamsi Month & Year Selectors -->
+    <div class="report-controls">
+      <select id="report-month-select" class="report-select" aria-label="Select Afghan Month">
+        <option value="1">1 - Hamal</option>
+        <option value="2">2 - Sawr</option>
+        <option value="3">3 - Jawza</option>
+        <option value="4">4 - Saratan</option>
+        <option value="5">5 - Asad</option>
+        <option value="6">6 - Sonbola</option>
+        <option value="7">7 - Mizan</option>
+        <option value="8">8 - Aqrab</option>
+        <option value="9">9 - Qaws</option>
+        <option value="10">10 - Jadi</option>
+        <option value="11">11 - Dalwa</option>
+        <option value="12">12 - Hoot</option>
+      </select>
+
+      <select id="report-year-select" class="report-select" aria-label="Select Afghan Year">
+        <!-- Populate dynamically in JS from your transactions + current Shamsi year -->
+      </select>
+    </div>
+
+    <!-- Summary Cards for Selected Period -->
+    <div class="report-summary-grid">
+      <div class="report-stat-card">
+        <span class="report-stat-label">Income</span>
+        <span id="report-total-income" class="report-stat-value income-type">0 AFG</span>
+      </div>
+      <div class="report-stat-card">
+        <span class="report-stat-label">Expense</span>
+        <span id="report-total-expense" class="report-stat-value expense-type">0 AFG</span>
+      </div>
+      <div class="report-stat-card">
+        <span class="report-stat-label">Net Balance</span>
+        <span id="report-net-balance" class="report-stat-value">0 AFG</span>
+      </div>
+    </div>
+
+    <!-- Breakdown List (Transactions in Monthly mode, or 12 Months in Yearly mode) -->
+    <div class="report-breakdown-header">
+      <h4 id="report-breakdown-title">Month Breakdown</h4>
+    </div>
+    <div id="report-breakdown-list" class="report-breakdown-list"></div>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
