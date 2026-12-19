@@ -1,4 +1,4 @@
-const CACHE_NAME = "e-tracker-v1";
+const CACHE_NAME = "e-tracker-v2";
 
 // List every local file your app needs to run offline
 const ASSETS_TO_CACHE = [
